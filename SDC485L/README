@@ -1,0 +1,99 @@
+Palmer Penguins
+Project Overview
+This project explores the Palmer Penguins dataset, a modern alternative to the Iris dataset, containing physical measurements and habitat information for three penguin species: Adelie, Chinstrap, and Gentoo.
+The analytical goals include:
+Classification: Species Classification
+Predict penguin species using features such as bill length, bill depth, flipper length, and body mass.
+Regression: Predicting Body Mass
+Estimate penguin body mass using physical measurements as predictors.
+Clustering: Habitat-Based Clustering
+Cluster penguins based on physical measurements and island location to identify habitat‑specific groupings and ecological patterns.
+
+Dataset
+Dataset Name: Palmer Penguins
+Source: palmerpenguins R package (allisonhorst.github.io in Bing)
+Target Variable (Classification): Species
+Important Features:
+Bill length
+Bill depth
+Flipper length
+Body mass
+Island
+Sex
+
+Models and Analysis
+Classification Models
+The project evaluated multiple models, including:
+K‑Nearest Neighbors (KNN)
+Decision Tree Classifier
+Gradient Boosting Classifier
+Optimized Model
+The optimized Gradient Boosting model achieved 100% accuracy and a weighted F1‑score of 1.0, with perfect precision and recall for all species.
+“Optimized Gradient Boosting Accuracy: 1.0”
+“Optimized Weighted F1-score: 1.0”
+
+Clustering Results
+K‑Means clustering and hierarchical clustering were applied.
+PCA was used for dimensionality reduction and visualization.
+Clusters aligned strongly with species and island groups, confirming habitat‑based separation.
+Simulation Conditions
+Three conditions were simulated:
+Baseline
+Scenario 1
+Scenario 2
+All three produced identical mean prediction rates (0.361) and identical ranges (0.28–0.43)
+“Mean_Prediction_Rate 0.361 … Min 0.28 … Max 0.43”
+
+Sensitivity Analysis
+The selected feature was body_mass_g, tested at values:
+3300, 3825, 4350, 4875, 5400
+Across all values, the Mean Prediction Rate remained 0.348, showing no meaningful sensitivity.
+“Mean_Prediction_Rate 0.348 … Std 0.0502”
+
+Major Findings
+The optimized Gradient Boosting model perfectly classified all penguin species.
+Baseline target‑class prediction rate was 0.3623.
+All simulation scenarios produced no change from baseline.
+Sensitivity analysis showed body mass had no measurable effect on prediction rates.
+Clustering revealed clear species‑habitat separation.
+Regression models provided reasonable estimates of body mass but were not the primary focus.
+
+Repository Contents
+
+
+
+Dependencies
+python
+pandas as pd
+numpy as np
+matplotlib.pyplot as plt
+seaborn as sns
+
+from sklearn.model_selection import train_test_split, GridSearchCV
+from sklearn.metrics import (
+    classification_report,
+    confusion_matrix,
+    accuracy_score,
+    f1_score,
+    silhouette_score
+)
+from sklearn.neighbors import KNeighborsClassifier
+from sklearn.tree import DecisionTreeClassifier
+from sklearn.ensemble import GradientBoostingClassifier
+from sklearn.preprocessing import StandardScaler
+from sklearn.cluster import KMeans
+from sklearn.decomposition import PCA
+from scipy.cluster.hierarchy import linkage, dendrogram
+
+How to Run the Project
+Clone or download the repository.
+Install the required dependencies.
+Obtain the Palmer Penguins dataset from the documented source.
+Open JupyterLab.
+Run the notebooks in numerical project‑part order.
+
+Author
+Student: Damien Harmon
+Student ID: DAMHAR2570
+Course: SDC485L
+Submission Date: 7/25/2026
